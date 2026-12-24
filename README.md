@@ -1,28 +1,79 @@
-# HVAC-Fault-Detection-System-Project
-The goal of this project is to use machine learning methods detect HVAC system faults from sensor data, and show how these insights can benefit InstaHub's occupancy and energy sensors by turning the sensor data into actionable insights.
+# HVAC Fault Classification Using Sensor Data
 
-By: Tuan Huynh
+## Project Overview
 
-Note: The combined_FDD (1).xls file is the AHU dataset from South Korea that I am referencing.
-## Dashboard
-<img width="992" height="460" alt="image" src="https://github.com/user-attachments/assets/c7a28c37-4981-4e18-94b1-8819ddd6f433" />
-<img width="988" height="764" alt="image" src="https://github.com/user-attachments/assets/0b4c252b-f8dd-4592-8583-97dad535a13f" />
-<img width="987" height="187" alt="image" src="https://github.com/user-attachments/assets/a05530c4-72f0-4a70-ac2c-6e0a29da8de9" />
-<img width="989" height="562" alt="image" src="https://github.com/user-attachments/assets/050b7a56-f0fb-4d6a-bf1d-32435fc2ea58" />
-<img width="987" height="644" alt="image" src="https://github.com/user-attachments/assets/b1d88888-ede3-433a-98d5-fe58e90730cf" />
-<img width="988" height="439" alt="image" src="https://github.com/user-attachments/assets/ea3e224b-9975-45e0-9a05-acf1150cd061" />
-<img width="734" height="652" alt="image" src="https://github.com/user-attachments/assets/98c6fb01-6d2e-4c97-a499-5018be98aeb3" />
-<img width="739" height="303" alt="image" src="https://github.com/user-attachments/assets/802498f2-9514-45b3-9979-d8944fdd722f" />
-<img width="741" height="616" alt="image" src="https://github.com/user-attachments/assets/4c011054-5f60-48a7-bc46-77b7a3f9354b" />
-<img width="740" height="524" alt="image" src="https://github.com/user-attachments/assets/7b368fc7-3360-4133-bb1c-c70100c9b57a" />
-<img width="735" height="437" alt="image" src="https://github.com/user-attachments/assets/7dd5e853-88fe-4027-ae21-b59d8ca025ac" />
-<img width="734" height="652" alt="image" src="https://github.com/user-attachments/assets/6a918d7f-49c5-428b-9f87-b8b96133765e" />
-<img width="739" height="303" alt="image" src="https://github.com/user-attachments/assets/3595cd31-94b1-43d2-9f95-e4627ff3afe6" />
-<img width="741" height="616" alt="image" src="https://github.com/user-attachments/assets/cfd0401e-b61d-4e01-a97a-9ddd068f2d4a" />
-<img width="740" height="524" alt="image" src="https://github.com/user-attachments/assets/8ab24bc4-19c5-4225-a66c-dd180b7e7576" />
-<img width="735" height="437" alt="image" src="https://github.com/user-attachments/assets/08f30a2d-1252-45ee-8a5f-b8c862f68efe" />
-<img width="734" height="652" alt="image" src="https://github.com/user-attachments/assets/16ced793-8b8e-4f74-806f-13533d608a60" />
-<img width="739" height="303" alt="image" src="https://github.com/user-attachments/assets/c9942bc1-fccf-4ee8-ad09-2403a16400ac" />
-<img width="741" height="616" alt="image" src="https://github.com/user-attachments/assets/ef5729f3-f695-4d31-8ee5-b256125186a2" />
-<img width="740" height="524" alt="image" src="https://github.com/user-attachments/assets/c0547cd9-eba8-4de0-bb47-673efcc704d9" />
-<img width="735" height="437" alt="image" src="https://github.com/user-attachments/assets/2ef1368d-9bae-4073-a225-2fd4ed1f2c3b" />
+Can machine learning help distinguish a fan fault from a sensor fault using HVAC sensor readings?
+
+I explored this question during my data analyst internship, drawing on HVAC fault patterns and case studies I researched. I used a public dataset to compare models and understand the kinds of mistakes they made.
+
+This is an exploratory project, not a deployed fault-detection system.
+
+## Dataset
+
+I used the `combined_FDD` workbook from the [Figshare HVAC dataset](https://figshare.com/articles/dataset/A_semi-labelled_dataset_for_fault_detection_in_air_handling_units_from_a_large-scale_office/25909813/1?file=46583692).
+
+The workbook contains **5,471 records**:
+
+- 4,246 labeled **fan fault**
+- 1,225 labeled **sensor fault**
+
+The workbook contains January 2024 timestamps. Its dates and labels differ from the Figshare description and a related paper. I have not established why.
+
+## My Approach
+
+1. Checked the labels, timestamps, missing values, and sensor columns.
+2. Used earlier timestamps for training and held out later timestamps for testing.
+3. Compared a majority-label baseline, Random Forest, XGBoost, and XGBoost with SMOTE.
+4. Looked at precision, recall, and confusion matrices alongside overall accuracy.
+
+SMOTE was applied only to the training data.
+
+## Results
+
+In one saved exploratory test run containing 1,394 records:
+
+| Model | Sensor-fault records correctly classified | Fan-fault records mislabeled as sensor faults |
+|---|---:|---:|
+| XGBoost | 160 of 227 | 103 of 1,167 |
+| XGBoost + SMOTE | 210 of 227 | 221 of 1,167 |
+
+SMOTE helped the model identify more sensor-fault records in this test, but it also caused more fan-fault records to be labeled as sensor faults. I wanted to look at both types of mistakes instead of relying on accuracy alone.
+
+These counts represent records, not necessarily separate maintenance incidents. Results may differ across package versions.
+
+## Limitations
+
+- The workbook contains no normal-operation examples. The models distinguish two fault labels; they cannot determine whether equipment is normal or faulty.
+- Equipment and fault-episode IDs were not established, so training and test records may not be fully independent.
+- I compared several models on the same holdout, making this an exploratory evaluation rather than an untouched final test.
+- The project does not demonstrate deployment, energy savings, or faster maintenance.
+
+## Tools
+
+Python, pandas, scikit-learn, XGBoost, imbalanced-learn, and Jupyter Notebook.
+
+## View and Run the Notebook
+
+Open [AHU_Fault_Classification.ipynb](AHU_Fault_Classification.ipynb) to see the analysis.
+
+To run it locally:
+
+1. Download the workbook from Figshare.
+2. Put the workbook and the `charts` folder in the same folder as the notebook.
+3. Install the packages listed in the notebook.
+4. Restart the Jupyter kernel and run all cells.
+
+The interactive charts are saved snapshots and may not display in GitHub’s notebook viewer. The notebook checks whether they match the current run.
+
+## Learning and AI Assistance
+
+I used AI tools to help me learn about SMOTE and HVAC fault detection and diagnosis (FDD) concepts, develop and troubleshoot parts of the notebook code, and revise the documentation.
+
+I also learned through independent study, coursework, and HVAC case studies from my internship. This project applies FDD concepts by exploring whether sensor readings can help distinguish two fault labels; it does not implement a complete FDD system.
+
+## Next Steps
+
+- Clarify the dataset’s dates, labels, and available equipment identifiers.
+- Evaluate a selected approach on genuinely new data.
+- Include normal-operation examples if the goal is to detect faults rather than distinguish fault types.
+- Consult an HVAC expert before considering operational use.
