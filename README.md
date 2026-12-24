@@ -41,6 +41,26 @@ SMOTE helped the model identify more sensor-fault records in this test, but it a
 
 These counts represent records, not necessarily separate maintenance incidents. Results may differ across package versions.
 
+## Visualizations
+
+### Fault Labels in the Workbook
+
+![Bar chart showing 4,246 fan-fault records and 1,225 sensor-fault records](fault-label-counts.png)
+
+The workbook contains more fan-fault records than sensor-fault records. These are records, not necessarily separate fault incidents.
+
+### Model Comparison
+
+![Comparison of XGBoost and XGBoost with SMOTE](model-comparison.png)
+
+In this exploratory test, the model with SMOTE correctly classified more sensor-fault records but also mislabeled more fan-fault records as sensor faults.
+
+### Confusion Matrices
+
+![Confusion matrices for XGBoost and XGBoost with SMOTE](confusion-matrices.png)
+
+The rows show the workbook labels, and the columns show the models’ predictions.
+
 ## Limitations
 
 - The workbook contains no normal-operation examples. The models distinguish two fault labels; they cannot determine whether equipment is normal or faulty.
