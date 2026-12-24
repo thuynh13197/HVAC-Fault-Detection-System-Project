@@ -67,12 +67,17 @@ The interactive charts are saved snapshots and may not display in GitHub’s not
 
 ## Learning and AI Assistance
 
-I used AI tools to help me learn about SMOTE and HVAC fault detection and diagnosis (FDD) concepts, develop and troubleshoot parts of the notebook code, and revise the documentation.
+I used AI tools to help me learn about SMOTE and HVAC fault detection and diagnosis (FDD) concepts, develop and troubleshoot parts of the notebook code, create the chart code, and revise the documentation.
 
-I also learned through independent study, coursework, and HVAC case studies from my internship. This project applies FDD concepts by exploring whether sensor readings can help distinguish two fault labels; it does not implement a complete FDD system.
+After discussing the options, I chose to include these charts because they help explain the project: the label-count chart shows the class imbalance, the confusion matrices show where the models made mistakes, and the model comparison shows the trade-off associated with SMOTE.
+
+I also learned through independent study, coursework, and HVAC case studies from my internship. This project explores whether sensor readings can help distinguish two fault labels; it does not implement a complete FDD system.
 
 ## Next Steps
-
+- Contact the dataset author to clarify the differences in dates and labels and ask whether equipment or fault-episode IDs are available.
+- Explore testing a selected model on new time periods or equipment, if suitable data becomes available.
+- Investigate normal-operation data if the goal is to detect faults rather than distinguish fault types.
+- Discuss the results and possible uses with an HVAC expert before considering real-world use.
 - Clarify the dataset’s dates, labels, and available equipment identifiers.
 - Evaluate a selected approach on genuinely new data.
 - Include normal-operation examples if the goal is to detect faults rather than distinguish fault types.
